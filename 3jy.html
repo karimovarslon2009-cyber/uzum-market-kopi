@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Style - Professional Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        /* CSS Variables for Dark Mode */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #475569;
+            --accent: #a855f7;
+            --accent-hover: #9333ea;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+            --danger: #f87171;
+            --success: #34d399;
+            --warning: #fbbf24;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .theme-transition {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .bg-theme-primary { background-color: var(--bg-primary); }
+        .bg-theme-secondary { background-color: var(--bg-secondary); }
+        .bg-theme-card { background-color: var(--bg-card); }
+        .text-theme-primary { color: var(--text-primary); }
+        .text-theme-secondary { color: var(--text-secondary); }
+        .border-theme { border-color: var(--border-color); }
+        .nav-theme { background-color: var(--nav-bg); }
+        
+        /* Product Card */
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark .product-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Inputs */
+        input, select, textarea {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        
+        .dark input, .dark select, .dark textarea {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            border-color: #475569;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background-color: var(--bg-primary);
+            box-shadow: -10px 0 25px -5px rgba(0, 0, 0, 0.3);
+            transition: right 0.3s ease, background-color 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.open { right: 0; }
+        
+        /* Checkout Modal */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .checkout-modal.active {
+            display: flex;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-secondary);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        
+        .admin-panel.active { display: block; }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { background: var(--danger); }
+        .toast.warning { background: var(--warning); }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open { transform: translateX(0); }
+        
+        /* Admin Access Button */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-access-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-processing { background: #dbeafe; color: #1e40af; }
+        .status-shipped { background: #c7d2fe; color: #3730a3; }
+        .status-delivered { background: #d1fae5; color: #065f46; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+        
+        .dark .status-pending { background: #78350f; color: #fbbf24; }
+        .dark .status-processing { background: #1e3a8a; color: #60a5fa; }
+        .dark .status-shipped { background: #312e81; color: #a5b4fc; }
+        .dark .status-delivered { background: #064e3b; color: #34d399; }
+        .dark .status-cancelled { background: #7f1d1d; color: #f87171; }
+        
+        /* Tab Styles */
+        .tab-btn {
+            padding: 12px 24px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        
+        /* Order Card */
+        .order-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .order-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Loader */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid var(--accent);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="theme-transition">
+
+    <!-- ===== ADMIN ACCESS BUTTON ===== -->
+    <div class="admin-access-btn" onclick="openAdminLogin()">
+        <i class="fas fa-lock"></i>
+        <span>Admin Panel</span>
+    </div>
+
+    <!-- ===== ADMIN LOGIN MODAL ===== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[3000] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-theme-card rounded-2xl p-8 w-full max-w-md border border-theme theme-transition">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-purple-600 dark:text-purple-400 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-theme-primary">Admin Kirish</h3>
+                <p class="text-theme-secondary mt-2">Maxfiy kodni kiriting</p>
+            </div>
+            
+            <div class="space-y-4">
+                <input type="password" id="adminCode" placeholder="••••" 
+                       class="w-full px-4 py-3 border-2 border-theme rounded-xl text-center text-2xl tracking-widest focus:border-purple-600 focus:outline-none theme-transition"
+                       onkeypress="if(event.key==='Enter')checkAdminCode()">
+                <button onclick="checkAdminCode()" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold transition">
+                    Kirish
+                </button>
+                <button onclick="closeAdminLogin()" class="w-full text-theme-secondary py-2 hover:text-theme-primary transition">
+                    Bekor qilish
+                </button>
+            </div>
+            
+            <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                <p class="text-sm text-yellow-800 dark:text-yellow-200 text-center">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Demo kod: <strong class="font-mono text-lg">1234</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN PANEL ===== -->
+    <div id="adminPanel" class="admin-panel theme-transition">
+        <!-- Admin Header -->
+        <header class="sticky top-0 z-50 bg-theme-card border-b border-theme theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-cog text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-theme-primary">Admin Panel</h1>
+                            <p class="text-xs text-theme-secondary">Boshqaruv markazi</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-theme-secondary hidden sm:block">
+                            <i class="fas fa-user-circle mr-2"></i>Admin
+                        </span>
+                        <button onclick="logoutAdmin()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition flex items-center gap-2">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span class="hidden sm:inline">Chiqish</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Tabs -->
+        <div class="bg-theme-card border-b border-theme theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex gap-2 overflow-x-auto">
+                    <button onclick="switchAdminTab('dashboard')" class="tab-btn active" id="tab-dashboard">
+                        <i class="fas fa-chart-line mr-2"></i>Dashboard
+                    </button>
+                    <button onclick="switchAdminTab('products')" class="tab-btn" id="tab-products">
+                        <i class="fas fa-box mr-2"></i>Tovarlar
+                    </button>
+                    <button onclick="switchAdminTab('orders')" class="tab-btn" id="tab-orders">
+                        <i class="fas fa-shopping-bag mr-2"></i>Buyurtmalar
+                    </button>
+                    <button onclick="switchAdminTab('customers')" class="tab-btn" id="tab-customers">
+                        <i class="fas fa-users mr-2"></i>Mijozlar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- DASHBOARD TAB -->
+            <div id="admin-dashboard" class="admin-tab-content">
+                <h2 class="text-2xl font-bold text-theme-primary mb-6">Dashboard</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-purple-100">Jami tushum</span>
+                            <i class="fas fa-money-bill-wave text-2xl opacity-50"></i>
+                        </div>
+                        <div class="text-3xl font-bold" id="adminTotalRevenue">0 so'm</div>
+                    </div>
+                    
+                    <div class="bg-theme-card border border-theme rounded-2xl p-6 theme-transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-theme-secondary">Buyurtmalar</span>
+                            <i class="fas fa-shopping-cart text-2xl text-blue-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-theme-primary" id="adminTotalOrders">0</div>
+                        <div class="text-sm text-orange-500 mt-1" id="adminPendingOrders">0 ta kutilmoqda</div>
+                    </div>
+                    
+                    <div class="bg-theme-card border border-theme rounded-2xl p-6 theme-transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-theme-secondary">Mijozlar</span>
+                            <i class="fas fa-users text-2xl text-green-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-theme-primary" id="adminTotalCustomers">0</div>
+                    </div>
+                    
+                    <div class="bg-theme-card border border-theme rounded-2xl p-6 theme-transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-theme-secondary">Tovarlar</span>
+                            <i class="fas fa-box text-2xl text-orange-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-theme-primary" id="adminTotalProducts">0</div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="bg-theme-card border border-theme rounded-2xl overflow-hidden theme-transition">
+                    <div class="p-6 border-b border-theme flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-theme-primary">So'nggi buyurtmalar</h3>
+                        <button onclick="switchAdminTab('orders')" class="text-purple-600 hover:text-purple-700 text-sm font-medium">
+                            Barchasini ko'rish <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    <div id="recentOrdersList" class="divide-y divide-theme">
+                        <!-- Orders loaded via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS TAB -->
+            <div id="admin-products" class="admin-tab-content hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h2 class="text-2xl font-bold text-theme-primary">Tovarlar boshqaruvi</h2>
+                    <button onclick="openAddProductModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition flex items-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        Yangi tovar
+                    </button>
+                </div>
+
+                <div class="bg-theme-card border border-theme rounded-2xl overflow-hidden theme-transition">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-theme-secondary theme-transition">
+                                <tr>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Rasm</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Nomi</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Kategoriya</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Narx</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Zaxira</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsTable" class="divide-y divide-theme">
+                                <!-- Products loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORDERS TAB -->
+            <div id="admin-orders" class="admin-tab-content hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h2 class="text-2xl font-bold text-theme-primary">Barcha buyurtmalar</h2>
+                    <div class="flex gap-2">
+                        <select id="orderStatusFilter" onchange="filterOrdersByStatus()" class="px-4 py-2 border border-theme rounded-lg bg-theme-card text-theme-primary focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="all">Barcha statuslar</option>
+                            <option value="pending">Kutilmoqda</option>
+                            <option value="processing">Jarayonda</option>
+                            <option value="shipped">Yuborildi</option>
+                            <option value="delivered">Yetkazildi</option>
+                            <option value="cancelled">Bekor qilindi</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="allOrdersList" class="space-y-4">
+                    <!-- All orders loaded via JS -->
+                </div>
+            </div>
+
+            <!-- CUSTOMERS TAB -->
+            <div id="admin-customers" class="admin-tab-content hidden">
+                <h2 class="text-2xl font-bold text-theme-primary mb-6">Mijozlar</h2>
+                <div class="bg-theme-card border border-theme rounded-2xl overflow-hidden theme-transition">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-theme-secondary theme-transition">
+                                <tr>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">ID</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Ism</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Telefon</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Manzil</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Buyurtmalar</th>
+                                    <th class="text-left px-6 py-3 text-theme-secondary font-medium">Jami xarid</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminCustomersTable" class="divide-y divide-theme">
+                                <!-- Customers loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD/EDIT PRODUCT MODAL ===== -->
+    <div id="productModal" class="fixed inset-0 z-[3000] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-theme-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-theme theme-transition">
+            <div class="p-6 border-b border-theme flex justify-between items-center">
+                <h3 class="text-xl font-bold text-theme-primary" id="productModalTitle">Yangi tovar</h3>
+                <button onclick="closeProductModal()" class="text-theme-secondary hover:text-theme-primary">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="productForm" onsubmit="saveProduct(event)" class="p-6 space-y-4">
+                <input type="hidden" id="productId">
+                
+                <div>
+                    <label class="block text-theme-secondary mb-2">Tovar nomi *</label>
+                    <input type="text" id="productName" required class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Kategoriya *</label>
+                        <select id="productCategory" required class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                            <option value="kostyum">Kostyum</option>
+                            <option value="futbolka">Futbolka</option>
+                            <option value="shim">Shim</option>
+                            <option value="kurta">Kurtka</option>
+                            <option value="poyabzal">Poyabzal</option>
+                            <option value="aksessuar">Aksessuar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Narx (so'm) *</label>
+                        <input type="number" id="productPrice" required min="0" class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Zaxira (dona) *</label>
+                        <input type="number" id="productStock" required min="0" value="10" class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Chegirma (%)</label>
+                        <input type="number" id="productDiscount" min="0" max="100" value="0" class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-theme-secondary mb-2">Rasm URL</label>
+                    <input type="url" id="productImage" placeholder="https://..." class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    <p class="text-sm text-theme-secondary mt-1">Yoki rasm yuklash:</p>
+                    <input type="file" id="productImageFile" accept="image/*" onchange="handleImageUpload(this)" class="w-full px-4 py-3 border-2 border-theme rounded-xl mt-1 theme-transition">
+                </div>
+                
+                <div>
+                    <label class="block text-theme-secondary mb-2">Tavsif</label>
+                    <textarea id="productDescription" rows="3" class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition"></textarea>
+                </div>
+                
+                <label class="flex items-center gap-3 cursor-pointer">
+                    <input type="checkbox" id="productNew" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-600">
+                    <span class="text-theme-primary">Yangi tovar</span>
+                </label>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="closeProductModal()" class="flex-1 py-3 border-2 border-theme rounded-xl font-medium text-theme-primary hover:bg-theme-secondary transition">
+                        Bekor qilish
+                    </button>
+                    <button type="submit" class="flex-1 py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 transition">
+                        Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== CHECKOUT MODAL (BUYURMA BERISH) ===== -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="bg-theme-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-theme theme-transition my-8">
+            <div class="p-6 border-b border-theme flex justify-between items-center sticky top-0 bg-theme-card z-10">
+                <div>
+                    <h3 class="text-2xl font-bold text-theme-primary">Buyurtma berish</h3>
+                    <p class="text-theme-secondary text-sm">Ma'lumotlaringizni kiriting</p>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-theme-secondary hover:text-theme-primary p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-6">
+                <!-- Order Summary -->
+                <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                    <h4 class="font-bold text-theme-primary mb-3">Buyurtma tarkibi</h4>
+                    <div id="checkoutItems" class="space-y-2 mb-3">
+                        <!-- Items loaded via JS -->
+                    </div>
+                    <div class="border-t border-theme pt-3 flex justify-between items-center">
+                        <span class="text-theme-secondary">Jami:</span>
+                        <span id="checkoutTotal" class="text-2xl font-bold text-purple-600">0 so'm</span>
+                    </div>
+                </div>
+
+                <!-- Personal Info -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-theme-primary flex items-center gap-2">
+                        <i class="fas fa-user text-purple-600"></i>
+                        Shaxsiy ma'lumotlar
+                    </h4>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Ism va familiya *</label>
+                        <input type="text" id="customerName" required placeholder="Masalan: Ahmad Aliyev"
+                               class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Telefon raqam *</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3.5 text-theme-secondary">+998</span>
+                            <input type="tel" id="customerPhone" required placeholder="90 123 45 67" maxlength="9"
+                                   class="w-full pl-16 pr-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition"
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                        <p class="text-xs text-theme-secondary mt-1">Faqat raqamlar, masalan: 901234567</p>
+                    </div>
+                </div>
+
+                <!-- Delivery Info -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-theme-primary flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-purple-600"></i>
+                        Yetkazib berish manzili
+                    </h4>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Viloyat *</label>
+                        <select id="customerRegion" required onchange="updateDistricts()"
+                                class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                            <option value="">Viloyatni tanlang</option>
+                            <option value="toshkent">Toshkent</option>
+                            <option value="toshkent_vil">Toshkent viloyati</option>
+                            <option value="samarqand">Samarqand</option>
+                            <option value="buxoro">Buxoro</option>
+                            <option value="andijon">Andijon</option>
+                            <option value="namangan">Namangan</option>
+                            <option value="fargona">Farg'ona</option>
+                            <option value="xorazm">Xorazm</option>
+                            <option value="navoiy">Navoiy</option>
+                            <option value="qashqadaryo">Qashqadaryo</option>
+                            <option value="surxondaryo">Surxondaryo</option>
+                            <option value="sirdaryo">Sirdaryo</option>
+                            <option value="jizzax">Jizzax</option>
+                            <option value="qoraqalpoq">Qoraqalpog'iston</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Tuman/Shahar *</label>
+                        <select id="customerDistrict" required
+                                class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                            <option value="">Avval viloyatni tanlang</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">To'liq manzil *</label>
+                        <textarea id="customerAddress" required rows="2" placeholder="Ko'cha, uy, xonadon raqami..."
+                                  class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-theme-secondary mb-2">Mo'ljal</label>
+                        <input type="text" id="customerLandmark" placeholder="Masalan: Milliy bog' yonida"
+                               class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition">
+                    </div>
+                </div>
+
+                <!-- Delivery Options -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-theme-primary flex items-center gap-2">
+                        <i class="fas fa-truck text-purple-600"></i>
+                        Yetkazib berish usuli
+                    </h4>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-4 border-2 border-theme rounded-xl cursor-pointer hover:border-purple-600 transition theme-transition">
+                            <input type="radio" name="deliveryMethod" value="standard" checked class="w-5 h-5 text-purple-600">
+                            <div class="flex-1">
+                                <div class="font-bold text-theme-primary">Standart</div>
+                                <div class="text-sm text-theme-secondary">2-3 kun ichida - BEPUL</div>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-center gap-3 p-4 border-2 border-theme rounded-xl cursor-pointer hover:border-purple-600 transition theme-transition">
+                            <input type="radio" name="deliveryMethod" value="express" class="w-5 h-5 text-purple-600">
+                            <div class="flex-1">
+                                <div class="font-bold text-theme-primary">Tezkor</div>
+                                <div class="text-sm text-theme-secondary">24 soat ichida - 30,000 so'm</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-theme-primary flex items-center gap-2">
+                        <i class="fas fa-credit-card text-purple-600"></i>
+                        To'lov usuli
+                    </h4>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-4 border-2 border-purple-600 bg-purple-50 dark:bg-purple-900/20 rounded-xl cursor-pointer transition theme-transition">
+                            <input type="radio" name="paymentMethod" value="cash" checked class="w-5 h-5 text-purple-600">
+                            <div class="flex-1">
+                                <div class="font-bold text-theme-primary">Naqd pul</div>
+                                <div class="text-sm text-theme-secondary">Yetkazib berishda to'lash</div>
+                            </div>
+                            <i class="fas fa-money-bill-wave text-green-500 text-xl"></i>
+                        </label>
+                        
+                        <label class="flex items-center gap-3 p-4 border-2 border-theme rounded-xl cursor-pointer hover:border-purple-600 transition theme-transition opacity-50">
+                            <input type="radio" name="paymentMethod" value="card" disabled class="w-5 h-5 text-purple-600">
+                            <div class="flex-1">
+                                <div class="font-bold text-theme-primary">Karta orqali</div>
+                                <div class="text-sm text-theme-secondary">Tez orada qo'shiladi</div>
+                            </div>
+                            <i class="fas fa-credit-card text-blue-500 text-xl"></i>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Comment -->
+                <div>
+                    <label class="block text-theme-secondary mb-2">Qo'llab-quvvatlash uchun izoh</label>
+                    <textarea id="customerComment" rows="2" placeholder="Maxsus so'rovlar yoki izohlaringiz..."
+                              class="w-full px-4 py-3 border-2 border-theme rounded-xl focus:border-purple-600 focus:outline-none theme-transition"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <div class="pt-4">
+                    <button type="submit" id="submitOrderBtn" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-lg transition flex items-center justify-center gap-2">
+                        <span>Buyurtma berish</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <p class="text-center text-theme-secondary text-sm mt-3">
+                        <i class="fas fa-shield-alt mr-1"></i>
+                        Ma'lumotlaringiz xavfsiz saqlanadi
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MAIN STORE ===== -->
+    <div id="mainStore">
+        <!-- Navigation -->
+        <nav class="fixed w-full z-40 nav-theme backdrop-blur-md border-b border-theme theme-transition">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-3">
+                            <i class="fas fa-tshirt text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">Men's Style</span>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#" onclick="showPage('home')" class="text-theme-secondary hover:text-purple-600 font-medium transition">Bosh sahifa</a>
+                        <a href="#" onclick="showPage('shop')" class="text-theme-secondary hover:text-purple-600 font-medium transition">Do'kon</a>
+                        <a href="#" onclick="showPage('outfit')" class="text-theme-secondary hover:text-purple-600 font-medium transition">Outfit</a>
+                        <a href="#" onclick="showPage('orders')" class="text-theme-secondary hover:text-purple-600 font-medium transition">Buyurtmalarim</a>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-theme-secondary transition theme-transition" id="darkModeBtn" title="Tungi rejim">
+                            <i class="fas fa-moon text-theme-secondary text-xl" id="darkModeIcon"></i>
+                        </button>
+                        
+                        <button onclick="toggleCart()" class="relative p-2 rounded-lg hover:bg-theme-secondary transition theme-transition">
+                            <i class="fas fa-shopping-bag text-theme-secondary text-xl"></i>
+                            <span id="cartBadge" class="absolute -top-1 -right-1 bg-purple-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                        </button>
+                        
+                        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-theme-secondary transition">
+                            <i class="fas fa-bars text-theme-secondary text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-0 z-30 bg-theme-primary md:hidden theme-transition">
+            <div class="p-4">
+                <div class="flex justify-between items-center mb-8">
+                    <span class="text-2xl font-bold gradient-text">Men's Style</span>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-theme-primary">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block py-3 text-lg font-medium text-theme-primary border-b border-theme">Bosh sahifa</a>
+                    <a href="#" onclick="showPage('shop'); toggleMobileMenu()" class="block py-3 text-lg font-medium text-theme-primary border-b border-theme">Do'kon</a>
+                    <a href="#" onclick="showPage('outfit'); toggleMobileMenu()" class="block py-3 text-lg font-medium text-theme-primary border-b border-theme">Outfit</a>
+                    <a href="#" onclick="showPage('orders'); toggleMobileMenu()" class="block py-3 text-lg font-medium text-theme-primary border-b border-theme">Buyurtmalarim</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="pt-16">
+            
+            <!-- HOME PAGE -->
+            <div id="page-home" class="page">
+                <section class="relative h-[600px] flex items-center overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/90 to-pink-900/80 z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero">
+                    
+                    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+                        <div class="max-w-2xl fade-in">
+                            <span class="inline-block px-4 py-2 bg-white/20 backdrop-blur rounded-full text-sm font-medium mb-6">
+                                2026 Yangi Kolleksiya
+                            </span>
+                            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                                Zamonaviy <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-500">Erkaklar Uslubi</span>
+                            </h1>
+                            <p class="text-xl text-gray-200 mb-8">
+                                Sifatli kiyimlar, zamonaviy dizayn va qulay narxlar. 
+                                O'z uslubingizni yarating!
+                            </p>
+                            <button onclick="showPage('shop')" class="px-8 py-4 bg-white text-purple-900 rounded-full font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105">
+                                Xarid qilish
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-16 bg-theme-secondary theme-transition">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 class="text-3xl font-bold text-theme-primary mb-8">Mashhur Mahsulotlar</h2>
+                        <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SHOP PAGE -->
+            <div id="page-shop" class="page hidden">
+                <div class="bg-theme-secondary py-12 theme-transition">
+                    <div class="max-w-7xl mx-auto px-4">
+                        <h1 class="text-4xl font-bold text-theme-primary mb-4">Barcha Mahsulotlar</h1>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 py-8">
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <select id="categoryFilter" onchange="applyFilters()" class="px-4 py-2 border border-theme rounded-lg bg-theme-card text-theme-primary focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="all">Barcha kategoriyalar</option>
+                            <option value="kostyum">Kostyumlar</option>
+                            <option value="futbolka">Futbolkalar</option>
+                            <option value="shim">Shimlar</option>
+                            <option value="kurta">Kurtkalar</option>
+                            <option value="poyabzal">Poyabzal</option>
+                        </select>
+                        
+                        <select id="priceFilter" onchange="applyFilters()" class="px-4 py-2 border border-theme rounded-lg bg-theme-card text-theme-primary focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="all">Barcha narxlar</option>
+                            <option value="0-200000">0 - 200,000 so'm</option>
+                            <option value="200000-500000">200,000 - 500,000 so'm</option>
+                            <option value="500000+">500,000+ so'm</option>
+                        </select>
+                        
+                        <select id="sortFilter" onchange="applyFilters()" class="px-4 py-2 border border-theme rounded-lg bg-theme-card text-theme-primary focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="newest">Yangi qo'shilgan</option>
+                            <option value="price-low">Narx: Arzondan</option>
+                            <option value="price-high">Narx: Qimmatdan</option>
+                            <option value="popular">Mashhurlik</option>
+                        </select>
+                    </div>
+                    
+                    <div id="shopProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- OUTFIT PAGE -->
+            <div id="page-outfit" class="page hidden">
+                <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white py-16">
+                    <div class="max-w-4xl mx-auto px-4 text-center">
+                        <h1 class="text-5xl font-bold mb-6">Outfit Generator</h1>
+                        <p class="text-xl text-purple-100">O'z uslubingizni tanlang va biz sizga mukammal kombinatsiya tuzib beramiz</p>
+                    </div>
+                </div>
+                <div class="max-w-6xl mx-auto px-4 py-12">
+                    <!-- Style Selection -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-theme-primary">1. Uslubni tanlang</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div onclick="selectStyle('classic')" class="style-option bg-theme-card p-6 rounded-2xl shadow-lg text-center cursor-pointer border border-theme hover:border-purple-600 transition theme-transition" data-style="classic">
+                                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-user-tie text-blue-600 dark:text-blue-400 text-2xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2 text-theme-primary">Klassik</h4>
+                                <p class="text-sm text-theme-secondary">Biznes va rasmiy uchun</p>
+                            </div>
+                            
+                            <div onclick="selectStyle('casual')" class="style-option bg-theme-card p-6 rounded-2xl shadow-lg text-center cursor-pointer border border-theme hover:border-purple-600 transition theme-transition" data-style="casual">
+                                <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-tshirt text-green-600 dark:text-green-400 text-2xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2 text-theme-primary">Kundalik</h4>
+                                <p class="text-sm text-theme-secondary">Oddiy va qulay</p>
+                            </div>
+                            
+                            <div onclick="selectStyle('sport')" class="style-option bg-theme-card p-6 rounded-2xl shadow-lg text-center cursor-pointer border border-theme hover:border-purple-600 transition theme-transition" data-style="sport">
+                                <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-running text-orange-600 dark:text-orange-400 text-2xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2 text-theme-primary">Sport</h4>
+                                <p class="text-sm text-theme-secondary">Faol hayot uchun</p>
+                            </div>
+                            
+                            <div onclick="selectStyle('street')" class="style-option bg-theme-card p-6 rounded-2xl shadow-lg text-center cursor-pointer border border-theme hover:border-purple-600 transition theme-transition" data-style="street">
+                                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-fire text-purple-600 dark:text-purple-400 text-2xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2 text-theme-primary">Street Style</h4>
+                                <p class="text-sm text-theme-secondary">Zamonaviy va trend</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color Selection -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-theme-primary">2. Asosiy rangni tanlang</h3>
+                        <div class="flex justify-center gap-4 flex-wrap">
+                            <button onclick="selectColor('black')" class="w-12 h-12 rounded-full bg-black border-4 border-gray-300 focus:border-purple-600 transition" data-color="black" title="Qora"></button>
+                            <button onclick="selectColor('white')" class="w-12 h-12 rounded-full bg-white border-4 border-gray-300 focus:border-purple-600 transition shadow-lg" data-color="white" title="Oq"></button>
+                            <button onclick="selectColor('gray')" class="w-12 h-12 rounded-full bg-gray-500 border-4 border-gray-300 focus:border-purple-600 transition" data-color="gray" title="Kulrang"></button>
+                            <button onclick="selectColor('navy')" class="w-12 h-12 rounded-full bg-blue-900 border-4 border-gray-300 focus:border-purple-600 transition" data-color="navy" title="To'q ko'k"></button>
+                            <button onclick="selectColor('brown')" class="w-12 h-12 rounded-full bg-amber-800 border-4 border-gray-300 focus:border-purple-600 transition" data-color="brown" title="Jigarrang"></button>
+                            <button onclick="selectColor('green')" class="w-12 h-12 rounded-full bg-green-700 border-4 border-gray-300 focus:border-purple-600 transition" data-color="green" title="Yashil"></button>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="text-center mb-12">
+                        <button onclick="generateOutfit()" class="px-12 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-bold text-xl hover:shadow-xl transition transform hover:scale-105">
+                            <i class="fas fa-magic mr-2"></i>Kombinatsiya Yaratish
+                        </button>
+                    </div>
+
+                    <!-- Generated Outfit -->
+                    <div id="generatedOutfit" class="hidden">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-theme-primary">Sizning Kombinatsiyangiz</h3>
+                        <div id="outfitResult" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+                        <div class="text-center mt-8">
+                            <button onclick="addOutfitToCart()" class="px-8 py-3 bg-purple-600 text-white rounded-full font-bold hover:bg-purple-700 transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Barchasini Savatga Qo'shish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY ORDERS PAGE -->
+            <div id="page-orders" class="page hidden">
+                <div class="bg-theme-secondary py-12 theme-transition">
+                    <div class="max-w-7xl mx-auto px-4">
+                        <h1 class="text-4xl font-bold text-theme-primary mb-4">Mening Buyurtmalarim</h1>
+                        <p class="text-theme-secondary">Buyurtmalaringiz statusini kuzatib boring</p>
+                    </div>
+                </div>
+                <div class="max-w-4xl mx-auto px-4 py-8">
+                    <div id="myOrdersList" class="space-y-4">
+                        <!-- Orders loaded via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Cart Sidebar -->
+        <div id="cartSidebar" class="cart-sidebar theme-transition">
+            <div class="p-6 border-b border-theme flex justify-between items-center sticky top-0 bg-theme-primary z-10 theme-transition">
+                <h2 class="text-2xl font-bold text-theme-primary">Savat</h2>
+                <button onclick="toggleCart()" class="p-2 hover:bg-theme-secondary rounded-full transition text-theme-primary">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="p-6 space-y-4">
+                <!-- Cart items via JS -->
+            </div>
+            <div class="border-t border-theme p-6 sticky bottom-0 bg-theme-primary theme-transition">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-theme-secondary">Jami:</span>
+                    <span id="cartTotal" class="text-2xl font-bold text-purple-600">0 so'm</span>
+                </div>
+                <button onclick="openCheckout()" class="w-full py-4 bg-purple-600 text-white rounded-xl font-bold text-lg hover:bg-purple-700 transition flex items-center justify-center gap-2">
+                    <span>Buyurtma berish</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-theme-card border-t border-theme py-12 mt-20 theme-transition">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid md:grid-cols-4 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-3">
+                                <i class="fas fa-tshirt text-white"></i>
+                            </div>
+                            <span class="text-2xl font-bold gradient-text">Men's Style</span>
+                        </div>
+                        <p class="text-theme-secondary">Zamonaviy erkaklar kiyimlari internet do'koni.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 text-theme-primary">Tezkor Havolalar</h4>
+                        <ul class="space-y-2 text-theme-secondary">
+                            <li><a href="#" onclick="showPage('home')" class="hover:text-purple-600 transition">Bosh sahifa</a></li>
+                            <li><a href="#" onclick="showPage('shop')" class="hover:text-purple-600 transition">Do'kon</a></li>
+                            <li><a href="#" onclick="showPage('outfit')" class="hover:text-purple-600 transition">Outfit Generator</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 text-theme-primary">Aloqa</h4>
+                        <ul class="space-y-2 text-theme-secondary">
+                            <li><i class="fas fa-phone mr-2"></i>+998 90 123 45 67</li>
+                            <li><i class="fas fa-envelope mr-2"></i>info@mensstyle.uz</li>
+                            <li><i class="fas fa-map-marker-alt mr-2"></i>Toshkent, O'zbekiston</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-4 text-theme-primary">Ijtimoiy tarmoqlar</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 bg-theme-secondary rounded-full flex items-center justify-center hover:bg-purple-600 hover:text-white transition text-theme-secondary">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-theme-secondary rounded-full flex items-center justify-center hover:bg-purple-600 hover:text-white transition text-theme-secondary">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-theme pt-8 text-center text-theme-secondary">
+                    <p>&copy; 2026 Men's Style. Barcha huquqlar himoyalangan.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle text-xl"></i>
+        <span id="toastMessage">Amaliyot muvaffaqiyatli!</span>
+    </div>
+
+    <script>
+        // ===== DATA =====
+        let products = JSON.parse(localStorage.getItem('products')) || [
+            {
+                id: 1,
+                name: "Klassik Biznes Kostyum",
+                category: "kostyum",
+                price: 899000,
+                stock: 12,
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",
+                description: "Yuqori sifatli gabardin to'qimachilikdan tayyorlangan.",
+                isNew: false
+            },
+            {
+                id: 2,
+                name: "Premium Oq Ko'ylak",
+                category: "futbolka",
+                price: 199000,
+                stock: 50,
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",
+                description: "100% misrlik paxtadan tayyorlangan premium ko'ylak.",
+                isNew: true
+            },
+            {
+                id: 3,
+                name: "Zamonaviy Jinsi Shim",
+                category: "shim",
+                price: 349000,
+                stock: 8,
+                image: "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=600",
+                description: "Slim fit modeldagi zamonaviy jinsi shim.",
+                isNew: false
+            },
+            {
+                id: 4,
+                name: "Kuzgi Bomber Kurtka",
+                category: "kurta",
+                price: 599000,
+                stock: 15,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
+                description: "Issiq va yengil bomber kurtka.",
+                isNew: true
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let editingProductId = null;
+        let outfitStyle = null;
+        let outfitColor = null;
+        let currentOutfit = [];
+
+        // Districts data
+        const districts = {
+            toshkent: ["Bektemir", "Chilonzor", "Yashnobod", "Mirobod", "Mirzo-Ulug'bek", "Sergeli", "Olmazar", "Uchtepa", "Shayxontohur", "Yunusobod"],
+            toshkent_vil: ["Angren", "Bekobod", "Chirchiq", "Nurafshon", "Olmaliq", "Yangiyo'l"],
+            samarqand: ["Samarqand shahri", "Kattaqo'rg'on", "Urgut", "Jomboy", "Narpay"],
+            buxoro: ["Buxoro shahri", "Kogon", "G'ijduvon", "Romitan", "Shofirkon"],
+            andijon: ["Andijon shahri", "Asaka", "Baliqchi", "Bo'z", "Izboskan"],
+            namangan: ["Namangan shahri", "Chortoq", "Chust", "Kosonsoy", "Mingbuloq"],
+            fargona: ["Farg'ona shahri", "Qo'qon", "Marg'ilon", "Rishton", "Beshariq"],
+            xorazm: ["Urganch", "Xiva", "Gurlan", "Shovot", "Yangiariq"],
+            navoiy: ["Navoiy shahri", "Zarafshon", "G'ozg'on", "Nurota", "Konimex"],
+            qashqadaryo: ["Qarshi", "Shahrisabz", "Dehqonobod", "Muborak", "G'uzor"],
+            surxondaryo: ["Termiz", "Denov", "Sherobod", "Boysun", "Sho'rchi"],
+            sirdaryo: ["Guliston", "Yangiyer", "Shirin", "Sirdaryo", "Oqoltin"],
+            jizzax: ["Jizzax shahri", "Zomin", "Forish", "G'allaorol", "Paxtakor"],
+            qoraqalpoq: ["Nukus", "Xo'jayli", "Chimboy", "Mo'ynoq", "To'rtko'l"]
+        };
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            checkDarkMode();
+            renderMyOrders();
+        });
+
+        // ===== DARK MODE =====
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('darkMode', isDark);
+            updateDarkModeIcon(isDark);
+        }
+
+        function checkDarkMode() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark');
+            }
+            updateDarkModeIcon(isDark);
+        }
+
+        function updateDarkModeIcon(isDark) {
+            const icon = document.getElementById('darkModeIcon');
+            const btn = document.getElementById('darkModeBtn');
+            if (isDark) {
+                icon.className = 'fas fa-sun text-yellow-400 text-xl';
+                btn.title = 'Kunduzgi rejim';
+            } else {
+                icon.className = 'fas fa-moon text-theme-secondary text-xl';
+                btn.title = 'Tungi rejim';
+            }
+        }
+
+        // ===== ADMIN FUNCTIONS =====
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            document.getElementById('adminCode').value = '';
+            document.getElementById('adminCode').focus();
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function checkAdminCode() {
+            const code = document.getElementById('adminCode').value;
+            if (code === '1234') {
+                closeAdminLogin();
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('mainStore').style.display = 'none';
+                updateAdminStats();
+                showToast('Xush kelibsiz, Admin!');
+            } else {
+                showToast('Noto\'g\'ri kod!', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainStore').style.display = 'block';
+            showToast('Tizimdan chiqildi');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.add('hidden'));
+            document.getElementById(`admin-${tab}`).classList.remove('hidden');
+        }
+
+        function updateAdminStats() {
+            // Calculate stats
+            const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+            const pendingOrders = orders.filter(o => o.status === 'pending').length;
+            const uniqueCustomers = [...new Set(orders.map(o => o.phone))].length;
+            
+            document.getElementById('adminTotalRevenue').textContent = totalRevenue.toLocaleString() + ' so\'m';
+            document.getElementById('adminTotalOrders').textContent = orders.length;
+            document.getElementById('adminPendingOrders').textContent = pendingOrders + ' ta kutilmoqda';
+            document.getElementById('adminTotalCustomers').textContent = uniqueCustomers;
+            document.getElementById('adminTotalProducts').textContent = products.length;
+            
+            renderAdminProducts();
+            renderAdminOrders();
+            renderAdminCustomers();
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('adminProductsTable');
+            tbody.innerHTML = products.map(p => `
+                <tr class="theme-transition hover:bg-theme-secondary/50">
+                    <td class="px-6 py-4">
+                        <img src="${p.image}" class="w-16 h-16 object-cover rounded-lg" alt="">
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="font-bold text-theme-primary">${p.name}</div>
+                        ${p.isNew ? '<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Yangi</span>' : ''}
+                    </td>
+                    <td class="px-6 py-4 text-theme-secondary">${p.category}</td>
+                    <td class="px-6 py-4 font-bold text-purple-600">${p.price.toLocaleString()} so'm</td>
+                    <td class="px-6 py-4">
+                        <span class="${p.stock < 5 ? 'text-red-500 font-bold' : 'text-theme-secondary'}">${p.stock} dona</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2">
+                            <button onclick="editProduct(${p.id})" class="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition" title="Tahrirlash">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteProduct(${p.id})" class="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition" title="O'chirish">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAdminOrders() {
+            // Recent orders for dashboard
+            const recentList = document.getElementById('recentOrdersList');
+            const recentOrders = orders.slice(-5).reverse();
+            
+            if (recentOrders.length === 0) {
+                recentList.innerHTML = '<div class="p-6 text-center text-theme-secondary">Hozircha buyurtmalar yo\'q</div>';
+            } else {
+                recentList.innerHTML = recentOrders.map(order => createOrderCard(order, true)).join('');
+            }
+            
+            // All orders for orders tab
+            const allList = document.getElementById('allOrdersList');
+            if (orders.length === 0) {
+                allList.innerHTML = '<div class="bg-theme-card border border-theme rounded-2xl p-12 text-center text-theme-secondary">Hozircha buyurtmalar yo\'q</div>';
+            } else {
+                allList.innerHTML = orders.slice().reverse().map(order => createOrderCard(order, false)).join('');
+            }
+        }
+
+        function createOrderCard(order, isCompact) {
+            const statusLabels = {
+                pending: 'Kutilmoqda',
+                processing: 'Jarayonda',
+                shipped: 'Yuborildi',
+                delivered: 'Yetkazildi',
+                cancelled: 'Bekor qilindi'
+            };
+            
+            const itemsHtml = order.items.map(item => {
+                const product = products.find(p => p.id === item.id) || { name: 'Noma\'lum', image: '' };
+                return `
+                    <div class="flex items-center gap-3 py-2">
+                        <img src="${product.image}" class="w-12 h-12 object-cover rounded-lg" alt="">
+                        <div class="flex-1">
+                            <div class="font-medium text-theme-primary text-sm">${product.name}</div>
+                            <div class="text-xs text-theme-secondary">${item.qty} x ${item.price.toLocaleString()} so'm</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            if (isCompact) {
+                return `
+                    <div class="p-4 flex items-center justify-between hover:bg-theme-secondary/50 transition theme-transition">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="font-bold text-theme-primary">#${order.id}</span>
+                                <span class="status-badge status-${order.status}">${statusLabels[order.status]}</span>
+                            </div>
+                            <div class="text-sm text-theme-secondary">${order.customer} • ${order.phone}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-purple-600">${order.total.toLocaleString()} so'm</div>
+                            <div class="text-xs text-theme-secondary">${new Date(order.date).toLocaleDateString('uz-UZ')}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="order-card theme-transition">
+                    <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-2xl font-bold text-theme-primary">#${order.id}</span>
+                                <span class="status-badge status-${order.status}">${statusLabels[order.status]}</span>
+                            </div>
+                            <div class="text-theme-secondary">
+                                <i class="fas fa-calendar mr-2"></i>${new Date(order.date).toLocaleString('uz-UZ')}
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-purple-600">${order.total.toLocaleString()} so'm</div>
+                            <div class="text-sm text-theme-secondary">${order.items.length} ta mahsulot</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                            <h4 class="font-bold text-theme-primary mb-2"><i class="fas fa-user mr-2"></i>Mijoz</h4>
+                            <p class="text-theme-secondary">${order.customer}</p>
+                            <p class="text-theme-secondary"><i class="fas fa-phone mr-2"></i>+998 ${order.phone}</p>
+                        </div>
+                        <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                            <h4 class="font-bold text-theme-primary mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Manzil</h4>
+                            <p class="text-theme-secondary">${order.region}, ${order.district}</p>
+                            <p class="text-theme-secondary text-sm">${order.address}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-theme pt-4 mb-4">
+                        <h4 class="font-bold text-theme-primary mb-3">Mahsulotlar</h4>
+                        <div class="space-y-1">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                    
+                    ${order.comment ? `
+                    <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-3 mb-4">
+                        <i class="fas fa-comment mr-2 text-yellow-600"></i>
+                        <span class="text-theme-secondary text-sm">${order.comment}</span>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="flex flex-wrap gap-2">
+                        ${order.status === 'pending' ? `
+                            <button onclick="updateOrderStatus(${order.id}, 'processing')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-check mr-2"></i>Qabul qilish
+                            </button>
+                            <button onclick="updateOrderStatus(${order.id}, 'cancelled')" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                                <i class="fas fa-times mr-2"></i>Bekor qilish
+                            </button>
+                        ` : order.status === 'processing' ? `
+                            <button onclick="updateOrderStatus(${order.id}, 'shipped')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                                <i class="fas fa-truck mr-2"></i>Yuborildi
+                            </button>
+                        ` : order.status === 'shipped' ? `
+                            <button onclick="updateOrderStatus(${order.id}, 'delivered')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-check-circle mr-2"></i>Yetkazildi
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminCustomers() {
+            const customers = {};
+            orders.forEach(order => {
+                if (!customers[order.phone]) {
+                    customers[order.phone] = {
+                        name: order.customer,
+                        phone: order.phone,
+                        address: order.address,
+                        orders: 0,
+                        total: 0
+                    };
+                }
+                customers[order.phone].orders++;
+                customers[order.phone].total += order.total;
+            });
+            
+            const tbody = document.getElementById('adminCustomersTable');
+            const customerList = Object.values(customers);
+            
+            if (customerList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-theme-secondary">Hozircha mijozlar yo\'q</td></tr>';
+            } else {
+                tbody.innerHTML = customerList.map((c, idx) => `
+                    <tr class="theme-transition hover:bg-theme-secondary/50">
+                        <td class="px-6 py-4 text-theme-secondary">#${idx + 1}</td>
+                        <td class="px-6 py-4 font-bold text-theme-primary">${c.name}</td>
+                        <td class="px-6 py-4 text-theme-secondary">+998 ${c.phone}</td>
+                        <td class="px-6 py-4 text-theme-secondary text-sm">${c.address}</td>
+                        <td class="px-6 py-4 text-theme-secondary">${c.orders}</td>
+                        <td class="px-6 py-4 font-bold text-purple-600">${c.total.toLocaleString()} so'm</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function filterOrdersByStatus() {
+            const status = document.getElementById('orderStatusFilter').value;
+            const allList = document.getElementById('allOrdersList');
+            
+            let filtered = orders;
+            if (status !== 'all') {
+                filtered = orders.filter(o => o.status === status);
+            }
+            
+            if (filtered.length === 0) {
+                allList.innerHTML = '<div class="bg-theme-card border border-theme rounded-2xl p-12 text-center text-theme-secondary">Bu statusda buyurtmalar yo\'q</div>';
+            } else {
+                allList.innerHTML = filtered.slice().reverse().map(order => createOrderCard(order, false)).join('');
+            }
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                localStorage.setItem('orders', JSON.stringify(orders));
+                updateAdminStats();
+                showToast(`Buyurtma #${orderId} statusi yangilandi!`);
+            }
+        }
+
+        // ===== PRODUCT MANAGEMENT =====
+        function openAddProductModal() {
+            editingProductId = null;
+            document.getElementById('productModalTitle').textContent = 'Yangi tovar';
+            document.getElementById('productForm').reset();
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function editProduct(id) {
+            const p = products.find(x => x.id === id);
+            editingProductId = id;
+            document.getElementById('productModalTitle').textContent = 'Tovarni tahrirlash';
+            document.getElementById('productId').value = p.id;
+            document.getElementById('productName').value = p.name;
+            document.getElementById('productCategory').value = p.category;
+            document.getElementById('productPrice').value = p.price;
+            document.getElementById('productStock').value = p.stock;
+            document.getElementById('productImage').value = p.image;
+            document.getElementById('productDescription').value = p.description || '';
+            document.getElementById('productNew').checked = p.isNew;
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function handleImageUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('productImage').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            
+            const data = {
+                id: editingProductId || Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                image: document.getElementById('productImage').value || 'https://via.placeholder.com/400',
+                description: document.getElementById('productDescription').value,
+                isNew: document.getElementById('productNew').checked
+            };
+            
+            if (editingProductId) {
+                const idx = products.findIndex(x => x.id === editingProductId);
+                products[idx] = { ...products[idx], ...data };
+                showToast('Tovar yangilandi!');
+            } else {
+                products.push(data);
+                showToast('Yangi tovar qo\'shildi!');
+            }
+            
+            localStorage.setItem('products', JSON.stringify(products));
+            closeProductModal();
+            updateAdminStats();
+            renderProducts();
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Rostdan ham o\'chirmoqchimisiz?')) {
+                products = products.filter(x => x.id !== id);
+                localStorage.setItem('products', JSON.stringify(products));
+                updateAdminStats();
+                renderProducts();
+                showToast('Tovar o\'chirildi!');
+            }
+        }
+
+        // ===== CHECKOUT & ORDERS =====
+        function openCheckout() {
+            if (cart.length === 0) {
+                showToast('Savatingiz bo\'sh!', 'error');
+                return;
+            }
+            
+            // Fill checkout items
+            const container = document.getElementById('checkoutItems');
+            let total = 0;
+            
+            container.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                const itemTotal = product.price * item.qty;
+                total += itemTotal;
+                return `
+                    <div class="flex justify-between items-center py-2 border-b border-theme last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img src="${product.image}" class="w-12 h-12 object-cover rounded-lg" alt="">
+                            <div>
+                                <div class="font-medium text-theme-primary text-sm">${product.name}</div>
+                                <div class="text-xs text-theme-secondary">${item.qty} dona</div>
+                            </div>
+                        </div>
+                        <div class="font-bold text-purple-600">${itemTotal.toLocaleString()} so'm</div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('checkoutTotal').textContent = total.toLocaleString() + ' so\'m';
+            document.getElementById('checkoutModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateDistricts() {
+            const region = document.getElementById('customerRegion').value;
+            const districtSelect = document.getElementById('customerDistrict');
+            
+            districtSelect.innerHTML = '<option value="">Tumanni tanlang</option>';
+            
+            if (region && districts[region]) {
+                districts[region].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitOrderBtn');
+            btn.innerHTML = '<div class="loader border-white border-t-transparent"></div> Yuborilmoqda...';
+            btn.disabled = true;
+            
+            // Gather data
+            const orderData = {
+                id: Date.now().toString().slice(-6),
+                customer: document.getElementById('customerName').value,
+                phone: document.getElementById('customerPhone').value,
+                region: document.getElementById('customerRegion').options[document.getElementById('customerRegion').selectedIndex].text,
+                district: document.getElementById('customerDistrict').value,
+                address: document.getElementById('customerAddress').value,
+                landmark: document.getElementById('customerLandmark').value,
+                deliveryMethod: document.querySelector('input[name="deliveryMethod"]:checked').value,
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+                comment: document.getElementById('customerComment').value,
+                items: cart.map(item => {
+                    const product = products.find(p => p.id === item.id);
+                    return {
+                        id: item.id,
+                        qty: item.qty,
+                        price: product.price
+                    };
+                }),
+                total: cart.reduce((sum, item) => {
+                    const product = products.find(p => p.id === item.id);
+                    return sum + (product.price * item.qty);
+                }, 0),
+                status: 'pending',
+                date: new Date().toISOString()
+            };
+            
+            // Simulate API call
+            setTimeout(() => {
+                orders.push(orderData);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                
+                // Clear cart
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+                
+                // Reset form
+                document.getElementById('checkoutForm').reset();
+                btn.innerHTML = '<span>Buyurtma berish</span><i class="fas fa-arrow-right"></i>';
+                btn.disabled = false;
+                
+                closeCheckoutModal();
+                showToast('Buyurtma qabul qilindi! Tez orada aloqaga chiqamiz.');
+                
+                // Update orders page if visible
+                renderMyOrders();
+            }, 1500);
+        }
+
+        function renderMyOrders() {
+            const container = document.getElementById('myOrdersList');
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-theme-card border border-theme rounded-2xl p-12 text-center theme-transition">
+                        <i class="fas fa-shopping-bag text-6xl text-theme-secondary mb-4 opacity-30"></i>
+                        <h3 class="text-xl font-bold text-theme-primary mb-2">Hozircha buyurtmalar yo'q</h3>
+                        <p class="text-theme-secondary mb-4">Birinchi buyurtmangizni berish uchun do'konimizga tashrif buyuring</p>
+                        <button onclick="showPage('shop')" class="px-6 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition">
+                            Do'konga o'tish
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const statusLabels = {
+                pending: 'Kutilmoqda',
+                processing: 'Jarayonda',
+                shipped: 'Yuborildi',
+                delivered: 'Yetkazildi',
+                cancelled: 'Bekor qilindi'
+            };
+            
+            container.innerHTML = orders.slice().reverse().map(order => `
+                <div class="order-card theme-transition">
+                    <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-2xl font-bold text-theme-primary">#${order.id}</span>
+                                <span class="status-badge status-${order.status}">${statusLabels[order.status]}</span>
+                            </div>
+                            <div class="text-theme-secondary text-sm">
+                                <i class="fas fa-calendar mr-2"></i>${new Date(order.date).toLocaleString('uz-UZ')}
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-purple-600">${order.total.toLocaleString()} so'm</div>
+                            <div class="text-sm text-theme-secondary">${order.items.length} ta mahsulot</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-theme-secondary rounded-xl p-4 mb-4 theme-transition">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-theme-secondary">Yetkazib berish:</span>
+                                <span class="text-theme-primary font-medium ml-2">${order.deliveryMethod === 'express' ? 'Tezkor (24 soat)' : 'Standart (2-3 kun)'}</span>
+                            </div>
+                            <div>
+                                <span class="text-theme-secondary">To'lov usuli:</span>
+                                <span class="text-theme-primary font-medium ml-2">${order.paymentMethod === 'cash' ? 'Naqd pul' : 'Karta'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <button onclick="showOrderDetails(${order.id})" class="text-purple-600 hover:text-purple-700 font-medium">
+                            Batafsil <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                        ${order.status === 'pending' ? `
+                            <button onclick="cancelMyOrder(${order.id})" class="text-red-500 hover:text-red-700 text-sm font-medium">
+                                <i class="fas fa-times mr-1"></i>Bekor qilish
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showOrderDetails(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            // Create modal content
+            const itemsHtml = order.items.map(item => {
+                const product = products.find(p => p.id === item.id) || { name: 'Noma\'lum', image: '' };
+                return `
+                    <div class="flex items-center gap-3 py-3 border-b border-theme last:border-0">
+                        <img src="${product.image}" class="w-16 h-16 object-cover rounded-lg" alt="">
+                        <div class="flex-1">
+                            <div class="font-bold text-theme-primary">${product.name}</div>
+                            <div class="text-sm text-theme-secondary">${item.qty} x ${item.price.toLocaleString()} so'm</div>
+                        </div>
+                        <div class="font-bold text-purple-600">${(item.qty * item.price).toLocaleString()} so'm</div>
+                    </div>
+                `;
+            }).join('');
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[2500] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-theme-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-theme theme-transition">
+                    <div class="p-6 border-b border-theme flex justify-between items-center sticky top-0 bg-theme-card z-10">
+                        <h3 class="text-2xl font-bold text-theme-primary">Buyurtma #${order.id}</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-theme-secondary hover:text-theme-primary p-2">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                                <h4 class="font-bold text-theme-primary mb-3"><i class="fas fa-user mr-2 text-purple-600"></i>Mijoz ma'lumotlari</h4>
+                                <p class="text-theme-secondary mb-1"><strong>Ism:</strong> ${order.customer}</p>
+                                <p class="text-theme-secondary mb-1"><strong>Telefon:</strong> +998 ${order.phone}</p>
+                            </div>
+                            <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                                <h4 class="font-bold text-theme-primary mb-3"><i class="fas fa-map-marker-alt mr-2 text-purple-600"></i>Yetkazib berish manzili</h4>
+                                <p class="text-theme-secondary mb-1">${order.region}, ${order.district}</p>
+                                <p class="text-theme-secondary text-sm">${order.address}</p>
+                                ${order.landmark ? `<p class="text-theme-secondary text-sm mt-1"><i class="fas fa-landmark mr-1"></i>${order.landmark}</p>` : ''}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-theme-primary mb-3">Mahsulotlar</h4>
+                            <div class="bg-theme-secondary rounded-xl p-4 theme-transition">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                        
+                        ${order.comment ? `
+                        <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4">
+                            <i class="fas fa-comment mr-2 text-yellow-600"></i>
+                            <span class="text-theme-secondary">${order.comment}</span>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="flex justify-between items-center pt-4 border-t border-theme">
+                            <span class="text-theme-secondary">Jami:</span>
+                            <span class="text-3xl font-bold text-purple-600">${order.total.toLocaleString()} so'm</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+        }
+
+        function cancelMyOrder(orderId) {
+            if (confirm('Buyurtmani bekor qilishni xohlaysizmi?')) {
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'cancelled';
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                    renderMyOrders();
+                    showToast('Buyurtma bekor qilindi');
+                }
+            }
+        }
+
+        // ===== STORE FUNCTIONS =====
+        function renderProducts() {
+            const featured = document.getElementById('featuredProducts');
+            const shop = document.getElementById('shopProducts');
+            
+            const html = products.map(p => `
+                <div class="product-card rounded-2xl overflow-hidden cursor-pointer group" onclick="addToCart(${p.id})">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="${p.image}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="${p.name}">
+                        ${p.isNew ? '<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">Yangi</span>' : ''}
+                        ${p.stock < 5 ? '<span class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">Kam qoldi</span>' : ''}
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-purple-600 font-bold uppercase tracking-wider mb-2">${p.category}</div>
+                        <h3 class="font-bold text-lg text-theme-primary mb-2">${p.name}</h3>
+                        <p class="text-theme-secondary text-sm mb-3 line-clamp-2">${p.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">${p.price.toLocaleString()} so'm</span>
+                            <button class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (featured) featured.innerHTML = html;
+            if (shop) shop.innerHTML = html;
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            let filtered = [...products];
+            
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            if (price !== 'all') {
+                const [min, max] = price.split('-').map(v => v.replace('+', ''));
+                filtered = filtered.filter(p => {
+                    if (max) return p.price >= parseInt(min) && p.price <= parseInt(max);
+                    return p.price >= parseInt(min);
+                });
+            }
+            
+            switch(sort) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                    break;
+            }
+            
+            const shop = document.getElementById('shopProducts');
+            if (shop) {
+                shop.innerHTML = filtered.map(p => `
+                    <div class="product-card rounded-2xl overflow-hidden cursor-pointer group" onclick="addToCart(${p.id})">
+                        <div class="relative overflow-hidden aspect-[3/4]">
+                            <img src="${p.image}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="${p.name}">
+                            ${p.isNew ? '<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">Yangi</span>' : ''}
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-purple-600 font-bold uppercase tracking-wider mb-2">${p.category}</div>
+                            <h3 class="font-bold text-lg text-theme-primary mb-2">${p.name}</h3>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-purple-600">${p.price.toLocaleString()} so'm</span>
+                                <button class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center hover:bg-purple-600 hover:text-white transition">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+            
+            if (page === 'orders') {
+                renderMyOrders();
+            }
+        }
+
+        // ===== CART FUNCTIONS =====
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id: id, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast('Savatga qo\'shildi!');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                removeFromCart(index);
+            } else {
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-theme-secondary">
+                        <i class="fas fa-shopping-bag text-6xl mb-4 opacity-30"></i>
+                        <p>Savatingiz bo'sh</p>
+                        <button onclick="toggleCart(); showPage('shop')" class="mt-4 text-purple-600 font-medium hover:underline">
+                            Xarid qilishni boshlang
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => {
+                    const p = products.find(x => x.id === item.id);
+                    return `
+                        <div class="flex gap-4 bg-theme-secondary rounded-xl p-4 theme-transition">
+                            <img src="${p.image}" class="w-20 h-20 object-cover rounded-lg" alt="">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-sm text-theme-primary mb-1">${p.name}</h4>
+                                <p class="text-purple-600 font-bold">${p.price.toLocaleString()} so'm</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 rounded bg-theme-primary text-theme-primary hover:bg-purple-600 hover:text-white transition">-</button>
+                                    <span class="font-bold w-8 text-center text-theme-primary">${item.qty}</span>
+                                    <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 rounded bg-theme-primary text-theme-primary hover:bg-purple-600 hover:text-white transition">+</button>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${idx})" class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const total = cart.reduce((sum, item) => {
+                const p = products.find(x => x.id === item.id);
+                return sum + (p.price * item.qty);
+            }, 0);
+            document.getElementById('cartTotal').textContent = total.toLocaleString() + ' so\'m';
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        // ===== OUTFIT GENERATOR =====
+        function selectStyle(style) {
+            outfitStyle = style;
+            document.querySelectorAll('.style-option').forEach(el => {
+                el.classList.remove('ring-2', 'ring-purple-600', 'border-purple-600');
+                el.classList.add('border-theme');
+            });
+            const selected = document.querySelector(`[data-style="${style}"]`);
+            selected.classList.remove('border-theme');
+            selected.classList.add('ring-2', 'ring-purple-600', 'border-purple-600');
+        }
+
+        function selectColor(color) {
+            outfitColor = color;
+            document.querySelectorAll('[data-color]').forEach(el => {
+                el.classList.remove('ring-purple-600');
+                el.classList.add('border-gray-300');
+            });
+            document.querySelector(`[data-color="${color}"]`).classList.remove('border-gray-300');
+            document.querySelector(`[data-color="${color}"]`).classList.add('ring-purple-600');
+        }
+
+        function generateOutfit() {
+            if (!outfitStyle || !outfitColor) {
+                showToast('Iltimos, uslub va rangni tanlang!', 'error');
+                return;
+            }
+
+            const styleCategories = {
+                classic: ['kostyum', 'futbolka'],
+                casual: ['futbolka', 'shim'],
+                sport: ['futbolka', 'poyabzal'],
+                street: ['kurta', 'poyabzal', 'futbolka']
+            };
+
+            const categories = styleCategories[outfitStyle];
+            currentOutfit = [];
+            
+            categories.forEach(cat => {
+                const items = products.filter(p => p.category === cat);
+                if (items.length > 0) {
+                    currentOutfit.push(items[Math.floor(Math.random() * items.length)]);
+                }
+            });
+
+            const container = document.getElementById('outfitResult');
+            container.innerHTML = currentOutfit.map(product => `
+                <div class="product-card rounded-2xl overflow-hidden border border-theme theme-transition">
+                    <img src="${product.image}" class="w-full aspect-square object-cover" alt="">
+                    <div class="p-4">
+                        <h4 class="font-bold text-theme-primary mb-1">${product.name}</h4>
+                        <p class="text-purple-600 font-bold">${product.price.toLocaleString()} so'm</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('generatedOutfit').classList.remove('hidden');
+            document.getElementById('generatedOutfit').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addOutfitToCart() {
+            currentOutfit.forEach(product => addToCart(product.id));
+            showToast('Kombinatsiya savatga qo\'shildi!');
+        }
+
+        // ===== UTILITIES =====
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = message;
+            toast.className = 'toast show ' + (type === 'error' ? 'error' : type === 'warning' ? 'warning' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(e) {
+            if (e.target.id === 'adminLoginModal') closeAdminLogin();
+            if (e.target.id === 'productModal') closeProductModal();
+            if (e.target.id === 'checkoutModal') closeCheckoutModal();
+        }
+    </script>
+</body>
+</html>

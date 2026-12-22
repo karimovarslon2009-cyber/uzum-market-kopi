@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Style - Erkaklar Kiyim Do'koni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        /* Dark Mode Variables */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent: #7c3aed;
+        }
+        
+        .dark {
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --accent: #a855f7;
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        /* Product Card Hover */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Loader */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #7c3aed;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Outfit Generator Styles */
+        .style-option {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .style-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .style-option.selected {
+            ring: 3px solid #7c3aed;
+            transform: scale(1.05);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.error {
+            background: #ef4444;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--bg-primary);
+            box-shadow: -10px 0 25px -5px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Image Zoom */
+        .zoom-container {
+            overflow: hidden;
+        }
+        
+        .zoom-container img {
+            transition: transform 0.3s;
+        }
+        
+        .zoom-container:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 transition-colors duration-300" id="body">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 transition-colors duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-3">
+                        <i class="fas fa-tshirt text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold gradient-text">Men's Style</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home')" class="text-gray-700 hover:text-purple-600 font-medium transition">Bosh sahifa</a>
+                    <a href="#" onclick="showPage('shop')" class="text-gray-700 hover:text-purple-600 font-medium transition">Do'kon</a>
+                    <a href="#" onclick="showPage('outfit')" class="text-gray-700 hover:text-purple-600 font-medium transition">Outfit Generator</a>
+                    <a href="#" onclick="showPage('profile')" class="text-gray-700 hover:text-purple-600 font-medium transition">Profil</a>
+                </div>
+                
+                <!-- Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-moon text-gray-600" id="darkModeIcon"></i>
+                    </button>
+                    
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="p-2 rounded-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-search text-gray-600"></i>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="relative p-2 rounded-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-shopping-bag text-gray-600 text-xl"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-purple-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-gray-600 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Bar -->
+        <div id="searchBar" class="hidden border-t border-gray-200 bg-white px-4 py-3">
+            <div class="max-w-3xl mx-auto relative">
+                <input type="text" id="searchInput" placeholder="Kiyim qidirish..." 
+                       class="w-full pl-12 pr-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600"
+                       onkeyup="searchProducts()">
+                <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-white md:hidden">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-2xl font-bold gradient-text">Men's Style</span>
+                <button onclick="toggleMobileMenu()" class="p-2">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block py-3 text-lg font-medium border-b">Bosh sahifa</a>
+                <a href="#" onclick="showPage('shop'); toggleMobileMenu()" class="block py-3 text-lg font-medium border-b">Do'kon</a>
+                <a href="#" onclick="showPage('outfit'); toggleMobileMenu()" class="block py-3 text-lg font-medium border-b">Outfit Generator</a>
+                <a href="#" onclick="showPage('profile'); toggleMobileMenu()" class="block py-3 text-lg font-medium border-b">Profil</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page">
+            <!-- Hero Section -->
+            <section class="relative h-[600px] flex items-center overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-900/90 to-pink-900/80 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero">
+                
+                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+                    <div class="max-w-2xl fade-in">
+                        <span class="inline-block px-4 py-2 bg-white/20 backdrop-blur rounded-full text-sm font-medium mb-6">
+                            2026 Yangi Kolleksiya
+                        </span>
+                        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                            Zamonaviy <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-500">Erkaklar Uslubi</span>
+                        </h1>
+                        <p class="text-xl text-gray-200 mb-8">
+                            Sifatli kiyimlar, zamonaviy dizayn va qulay narxlar. 
+                            O'z uslubingizni yarating!
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('shop')" class="px-8 py-4 bg-white text-purple-900 rounded-full font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105">
+                                Xarid qilish
+                            </button>
+                            <button onclick="showPage('outfit')" class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white/10 transition">
+                                Outfit Generator
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Kategoriyalar</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div onclick="filterByCategory('kostyum')" class="group cursor-pointer">
+                            <div class="relative overflow-hidden rounded-2xl aspect-square mb-4">
+                                <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Kostyum">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-white text-xl font-bold">Kostyumlar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="filterByCategory('futbolka')" class="group cursor-pointer">
+                            <div class="relative overflow-hidden rounded-2xl aspect-square mb-4">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Futbolka">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-white text-xl font-bold">Futbolkalar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="filterByCategory('shim')" class="group cursor-pointer">
+                            <div class="relative overflow-hidden rounded-2xl aspect-square mb-4">
+                                <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Shim">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-white text-xl font-bold">Shimlar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="filterByCategory('poyabzal')" class="group cursor-pointer">
+                            <div class="relative overflow-hidden rounded-2xl aspect-square mb-4">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Poyabzal">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-white text-xl font-bold">Poyabzal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-2">Mashhur Mahsulotlar</h2>
+                            <p class="text-gray-600">Eng ko'p sotib olingan kiyimlar</p>
+                        </div>
+                        <button onclick="showPage('shop')" class="text-purple-600 font-medium hover:text-purple-700 flex items-center gap-2">
+                            Barchasini ko'rish <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Products loaded via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Recommendations -->
+            <section class="py-16 bg-gradient-to-br from-purple-900 to-pink-900 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="flex-1">
+                            <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-medium mb-4">
+                                <i class="fas fa-robot mr-2"></i>AI Tavsiyalar
+                            </span>
+                            <h2 class="text-4xl font-bold mb-6">Sizga Mos Kiyimlar</h2>
+                            <p class="text-xl text-gray-200 mb-8">
+                                Sun'iy intellekt yordamida sizning uslubingizga mos kiyimlarni toping. 
+                                Avvalgi xaridlaringizga qarab eng yaxshi variantlarni tavsiya qilamiz.
+                            </p>
+                            <button onclick="generateAIRecommendations()" class="px-8 py-4 bg-white text-purple-900 rounded-full font-bold text-lg hover:bg-gray-100 transition">
+                                Tavsiyalarni Ko'rish
+                            </button>
+                        </div>
+                        <div class="flex-1 grid grid-cols-2 gap-4">
+                            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400" class="rounded-2xl transform translate-y-8" alt="Style 1">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400" class="rounded-2xl" alt="Style 2">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SHOP PAGE -->
+        <div id="page-shop" class="page hidden">
+            <div class="bg-gray-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl font-bold mb-4">Barcha Mahsulotlar</h1>
+                    <p class="text-gray-400">Sifatli erkaklar kiyimlari katalogi</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <select id="categoryFilter" onchange="applyFilters()" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="all">Barcha kategoriyalar</option>
+                        <option value="kostyum">Kostyumlar</option>
+                        <option value="futbolka">Futbolkalar</option>
+                        <option value="shim">Shimlar</option>
+                        <option value="kurta">Kurtkalar</option>
+                        <option value="poyabzal">Poyabzal</option>
+                    </select>
+                    
+                    <select id="priceFilter" onchange="applyFilters()" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="all">Barcha narxlar</option>
+                        <option value="0-200000">0 - 200,000 so'm</option>
+                        <option value="200000-500000">200,000 - 500,000 so'm</option>
+                        <option value="500000+">500,000+ so'm</option>
+                    </select>
+                    
+                    <select id="sortFilter" onchange="applyFilters()" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="newest">Yangi qo'shilgan</option>
+                        <option value="price-low">Narx: Arzondan</option>
+                        <option value="price-high">Narx: Qimmatdan</option>
+                        <option value="popular">Mashhurlik</option>
+                    </select>
+                </div>
+                
+                <!-- Products Grid -->
+                <div id="shopProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Products loaded via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- OUTFIT GENERATOR PAGE -->
+        <div id="page-outfit" class="page hidden">
+            <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white py-16">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h1 class="text-5xl font-bold mb-6">Outfit Generator</h1>
+                    <p class="text-xl text-purple-100">
+                        O'z uslubingizni tanlang va biz sizga mukammal kombinatsiya tuzib beramiz
+                    </p>
+                </div>
+            </div>
+            
+            <div class="max-w-6xl mx-auto px-4 py-12">
+                <!-- Style Selection -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold mb-6 text-center">1. Uslubni tanlang</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div onclick="selectStyle('classic')" class="style-option bg-white p-6 rounded-2xl shadow-lg text-center" data-style="classic">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-tie text-blue-600 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Klassik</h4>
+                            <p class="text-sm text-gray-500">Biznes va rasmiy uchun</p>
+                        </div>
+                        
+                        <div onclick="selectStyle('casual')" class="style-option bg-white p-6 rounded-2xl shadow-lg text-center" data-style="casual">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-tshirt text-green-600 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Kundalik</h4>
+                            <p class="text-sm text-gray-500">Oddiy va qulay</p>
+                        </div>
+                        
+                        <div onclick="selectStyle('sport')" class="style-option bg-white p-6 rounded-2xl shadow-lg text-center" data-style="sport">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-running text-orange-600 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Sport</h4>
+                            <p class="text-sm text-gray-500">Faol hayot uchun</p>
+                        </div>
+                        
+                        <div onclick="selectStyle('street')" class="style-option bg-white p-6 rounded-2xl shadow-lg text-center" data-style="street">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-fire text-purple-600 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Street Style</h4>
+                            <p class="text-sm text-gray-500">Zamonaviy va trend</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Color Selection -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold mb-6 text-center">2. Asosiy rangni tanlang</h3>
+                    <div class="flex justify-center gap-4 flex-wrap">
+                        <button onclick="selectColor('black')" class="w-12 h-12 rounded-full bg-black border-4 border-gray-300 focus:border-purple-600 transition" data-color="black"></button>
+                        <button onclick="selectColor('white')" class="w-12 h-12 rounded-full bg-white border-4 border-gray-300 focus:border-purple-600 transition shadow-lg" data-color="white"></button>
+                        <button onclick="selectColor('gray')" class="w-12 h-12 rounded-full bg-gray-500 border-4 border-gray-300 focus:border-purple-600 transition" data-color="gray"></button>
+                        <button onclick="selectColor('navy')" class="w-12 h-12 rounded-full bg-blue-900 border-4 border-gray-300 focus:border-purple-600 transition" data-color="navy"></button>
+                        <button onclick="selectColor('brown')" class="w-12 h-12 rounded-full bg-amber-800 border-4 border-gray-300 focus:border-purple-600 transition" data-color="brown"></button>
+                        <button onclick="selectColor('green')" class="w-12 h-12 rounded-full bg-green-700 border-4 border-gray-300 focus:border-purple-600 transition" data-color="green"></button>
+                    </div>
+                </div>
+                
+                <!-- Generate Button -->
+                <div class="text-center mb-12">
+                    <button onclick="generateOutfit()" class="px-12 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-bold text-xl hover:shadow-xl transition transform hover:scale-105">
+                        <i class="fas fa-magic mr-2"></i>Kombinatsiya Yaratish
+                    </button>
+                </div>
+                
+                <!-- Generated Outfit -->
+                <div id="generatedOutfit" class="hidden">
+                    <h3 class="text-2xl font-bold mb-6 text-center">Sizning Kombinatsiyangiz</h3>
+                    <div id="outfitResult" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Generated outfit items -->
+                    </div>
+                    <div class="text-center mt-8">
+                        <button onclick="addOutfitToCart()" class="px-8 py-3 bg-purple-600 text-white rounded-full font-bold hover:bg-purple-700 transition">
+                            <i class="fas fa-shopping-cart mr-2"></i>Barchasini Savatga Qo'shish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="page-profile" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <!-- Profile Header -->
+                    <div class="bg-gradient-to-r from-purple-600 to-pink-600 p-8 text-white">
+                        <div class="flex items-center gap-6">
+                            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-purple-600 text-3xl font-bold">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-3xl font-bold mb-2">Mehmon Foydalanuvchi</h1>
+                                <p class="text-purple-100">ID: #12345</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Content -->
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <!-- Sidebar -->
+                            <div class="space-y-2">
+                                <button onclick="showProfileTab('orders')" class="w-full text-left px-4 py-3 rounded-xl bg-purple-50 text-purple-700 font-medium">
+                                    <i class="fas fa-shopping-bag mr-3"></i>Buyurtmalarim
+                                </button>
+                                <button onclick="showProfileTab('saved')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium">
+                                    <i class="fas fa-heart mr-3"></i>Saqlanganlar
+                                </button>
+                                <button onclick="showProfileTab('settings')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium">
+                                    <i class="fas fa-cog mr-3"></i>Sozlamalar
+                                </button>
+                            </div>
+                            
+                            <!-- Content -->
+                            <div class="md:col-span-2">
+                                <div id="profile-orders">
+                                    <h3 class="text-xl font-bold mb-4">So'nggi Buyurtmalar</h3>
+                                    <div class="space-y-4">
+                                        <div class="border rounded-xl p-4 flex justify-between items-center">
+                                            <div>
+                                                <p class="font-bold">Buyurtma #1234</p>
+                                                <p class="text-sm text-gray-500">12 Aprel, 2026</p>
+                                                <p class="text-sm text-gray-500">3 ta mahsulot</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="font-bold text-purple-600">450,000 so'm</p>
+                                                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Yetkazildi</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="p-6 border-b flex justify-between items-center sticky top-0 bg-white z-10">
+            <h2 class="text-2xl font-bold">Savat</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="cartItems" class="p-6 space-y-4">
+            <!-- Cart items loaded via JS -->
+        </div>
+        
+        <div class="border-t p-6 sticky bottom-0 bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600">Jami:</span>
+                <span id="cartTotal" class="text-2xl font-bold text-purple-600">0 so'm</span>
+            </div>
+            <button onclick="checkout()" class="w-full py-4 bg-purple-600 text-white rounded-xl font-bold text-lg hover:bg-purple-700 transition">
+                Buyurtma Berish
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="grid md:grid-cols-2">
+                <div class="zoom-container bg-gray-100">
+                    <img id="modalImage" src="" class="w-full h-full object-cover" alt="">
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span id="modalCategory" class="text-purple-600 font-medium text-sm uppercase"></span>
+                            <h2 id="modalTitle" class="text-3xl font-bold mt-2"></h2>
+                        </div>
+                        <button onclick="closeProductModal()" class="p-2 hover:bg-gray-100 rounded-full">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-6">
+                        <span id="modalPrice" class="text-3xl font-bold text-purple-600"></span>
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-400 ml-2">(4.5)</span>
+                        </div>
+                    </div>
+                    
+                    <p id="modalDescription" class="text-gray-600 mb-6 leading-relaxed"></p>
+                    
+                    <!-- Size Selection -->
+                    <div class="mb-6">
+                        <h4 class="font-bold mb-3">O'lcham:</h4>
+                        <div class="flex gap-3">
+                            <button onclick="selectSize('S')" class="size-btn w-12 h-12 border-2 border-gray-300 rounded-lg font-bold hover:border-purple-600 transition" data-size="S">S</button>
+                            <button onclick="selectSize('M')" class="size-btn w-12 h-12 border-2 border-gray-300 rounded-lg font-bold hover:border-purple-600 transition" data-size="M">M</button>
+                            <button onclick="selectSize('L')" class="size-btn w-12 h-12 border-2 border-gray-300 rounded-lg font-bold hover:border-purple-600 transition" data-size="L">L</button>
+                            <button onclick="selectSize('XL')" class="size-btn w-12 h-12 border-2 border-gray-300 rounded-lg font-bold hover:border-purple-600 transition" data-size="XL">XL</button>
+                            <button onclick="selectSize('XXL')" class="size-btn w-12 h-12 border-2 border-gray-300 rounded-lg font-bold hover:border-purple-600 transition" data-size="XXL">XXL</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quantity -->
+                    <div class="mb-8">
+                        <h4 class="font-bold mb-3">Soni:</h4>
+                        <div class="flex items-center gap-4">
+                            <button onclick="updateQuantity(-1)" class="w-10 h-10 rounded-lg border-2 border-gray-300 hover:border-purple-600 flex items-center justify-center">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span id="quantity" class="text-xl font-bold w-12 text-center">1</span>
+                            <button onclick="updateQuantity(1)" class="w-10 h-10 rounded-lg border-2 border-gray-300 hover:border-purple-600 flex items-center justify-center">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="flex gap-4">
+                        <button onclick="addToCartFromModal()" class="flex-1 py-4 bg-purple-600 text-white rounded-xl font-bold text-lg hover:bg-purple-700 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-cart"></i>
+                            Savatga Qo'shish
+                        </button>
+                        <button onclick="toggleSave()" class="w-16 h-14 border-2 border-gray-300 rounded-xl flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 transition">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle text-xl"></i>
+        <span id="toastMessage">Amaliyot muvaffaqiyatli!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-3">
+                            <i class="fas fa-tshirt text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Men's Style</span>
+                    </div>
+                    <p class="text-gray-400">Zamonaviy erkaklar kiyimlari internet do'koni. Sifat va uslub bir joyda.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Tezkor Havolalar</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-white transition">Bosh sahifa</a></li>
+                        <li><a href="#" onclick="showPage('shop')" class="hover:text-white transition">Do'kon</a></li>
+                        <li><a href="#" onclick="showPage('outfit')" class="hover:text-white transition">Outfit Generator</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Yordam</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Yetkazib berish</a></li>
+                        <li><a href="#" class="hover:text-white transition">Qaytarish siyosati</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tez-tez so'raladigan savollar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Aloqa</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>+998 90 123 45 67</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@mensstyle.uz</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Toshkent, O'zbekiston</li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Men's Style. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const products = [
+            {
+                id: 1,
+                name: "Klassik Biznes Kostyum",
+                category: "kostyum",
+                price: 899000,
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",
+                description: "Yuqori sifatli gabardin to'qimachilikdan tayyorlangan klassik kostyum. Ofis ishlari va rasmiy tadbirlar uchun ideal tanlov. Material: 80% jun, 20% poliester.",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: ["black", "navy", "gray"],
+                rating: 4.8,
+                reviews: 124,
+                isNew: false
+            },
+            {
+                id: 2,
+                name: "Premium Oq Ko'ylak",
+                category: "futbolka",
+                price: 199000,
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",
+                description: "100% misrlik paxtadan tayyorlangan premium ko'ylak. Nafas oluvchi material, terini qo'ymaydi. Kundalik va rasmiy kiyim uchun mos.",
+                sizes: ["S", "M", "L", "XL"],
+                colors: ["white", "blue", "pink"],
+                rating: 4.6,
+                reviews: 89,
+                isNew: true
+            },
+            {
+                id: 3,
+                name: "Zamonaviy Jinsi Shim",
+                category: "shim",
+                price: 349000,
+                image: "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=600",
+                description: "Slim fit modeldagi zamonaviy jinsi shim. Yuvilgan effekt, yuqori sifatli denim material. Har qanday kiyim bilan uyg'unlashadi.",
+                sizes: ["30", "32", "34", "36", "38"],
+                colors: ["blue", "black", "gray"],
+                rating: 4.7,
+                reviews: 156,
+                isNew: false
+            },
+            {
+                id: 4,
+                name: "Kuzgi Bomber Kurtka",
+                category: "kurta",
+                price: 599000,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
+                description: "Issiq va yengil bomber kurtka. Suv o'tkazmaydigan material, ichki qismi flis bilan qoplangan. Mavsumiy chegirma!",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: ["black", "green", "brown"],
+                rating: 4.9,
+                reviews: 203,
+                isNew: true
+            },
+            {
+                id: 5,
+                name: "Nike Air Max Krossovka",
+                category: "poyabzal",
+                price: 899000,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+                description: "Nafas oluvchi setka material, amortizatsiyalangan podoshva. Sport va kundalik yurish uchun qulay. Original Nike mahsuloti.",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["red", "black", "white"],
+                rating: 4.8,
+                reviews: 312,
+                isNew: false
+            },
+            {
+                id: 6,
+                name: "Sportiy Hoodie",
+                category: "futbolka",
+                price: 279000,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+                description: "Qulay va issiq hoodie. 100% paxta, ichki qismi pillalangan. Sport zali va kundalik kiyim uchun ideal.",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                colors: ["gray", "black", "blue", "red"],
+                rating: 4.5,
+                reviews: 78,
+                isNew: true
+            },
+            {
+                id: 7,
+                name: "Klassik Qora Kastyum",
+                category: "kostyum",
+                price: 1200000,
+                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600",
+                description: "Premium klassik kostyum. To'yinga va muhim tadbirlarga. 100% jun, qo'lda tikilgan.",
+                sizes: ["48", "50", "52", "54"],
+                colors: ["black", "navy"],
+                rating: 5.0,
+                reviews: 45,
+                isNew: false
+            },
+            {
+                id: 8,
+                name: "Adidas Yeezy Krossovka",
+                category: "poyabzal",
+                price: 1500000,
+                image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600",
+                description: "Cheklangan nashr Adidas Yeezy. Boost texnologiyasi, maksimal qulaylik. Kollectsionerlar uchun.",
+                sizes: ["40", "41", "42", "43"],
+                colors: ["beige", "black"],
+                rating: 4.9,
+                reviews: 89,
+                isNew: true
+            }
+        ];
+
+        // State
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let saved = JSON.parse(localStorage.getItem('saved')) || [];
+        let currentProduct = null;
+        let selectedSize = 'M';
+        let selectedQuantity = 1;
+        let outfitStyle = null;
+        let outfitColor = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProducts();
+            renderShopProducts();
+            updateCartUI();
+            checkDarkMode();
+        });
+
+        // Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(`page-${pageName}`).classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update active nav
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('text-purple-600');
+            });
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+            
+            const icon = document.getElementById('darkModeIcon');
+            icon.className = isDark ? 'fas fa-sun text-yellow-400' : 'fas fa-moon text-gray-600';
+        }
+
+        function checkDarkMode() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark');
+                document.getElementById('darkModeIcon').className = 'fas fa-sun text-yellow-400';
+            }
+        }
+
+        // Search
+        function toggleSearch() {
+            const searchBar = document.getElementById('searchBar');
+            searchBar.classList.toggle('hidden');
+            if (!searchBar.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.description.toLowerCase().includes(query)
+            );
+            renderShopProducts(filtered);
+        }
+
+        // Product Rendering
+        function renderFeaturedProducts() {
+            const featured = products.slice(0, 4);
+            const container = document.getElementById('featuredProducts');
+            container.innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function renderShopProducts(productsToRender = products) {
+            const container = document.getElementById('shopProducts');
+            container.innerHTML = productsToRender.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            const isSaved = saved.includes(product.id);
+            return `
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 cursor-pointer group" onclick="openProductModal(${product.id})">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="${product.image}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="${product.name}">
+                        ${product.isNew ? '<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">Yangi</span>' : ''}
+                        <button onclick="event.stopPropagation(); toggleSaveProduct(${product.id})" 
+                                class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition ${isSaved ? 'text-red-500' : 'text-gray-400'}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-white text-gray-900 px-6 py-3 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition">Tezkor ko'rish</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-purple-600 font-bold uppercase tracking-wider mb-2">${product.category}</div>
+                        <h3 class="font-bold text-lg mb-2 line-clamp-1">${product.name}</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex text-yellow-400 text-sm">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span class="text-gray-400 text-sm">(${product.reviews})</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">${formatPrice(product.price)}</span>
+                            <button onclick="event.stopPropagation(); addToCart(${product.id})" 
+                                    class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) stars += '<i class="fas fa-star"></i>';
+                else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+                else stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        function formatPrice(price) {
+            return price.toLocaleString('uz-UZ') + ' so\'m';
+        }
+
+        // Product Modal
+        function openProductModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            if (!currentProduct) return;
+
+            document.getElementById('modalImage').src = currentProduct.image;
+            document.getElementById('modalCategory').textContent = currentProduct.category;
+            document.getElementById('modalTitle').textContent = currentProduct.name;
+            document.getElementById('modalPrice').textContent = formatPrice(currentProduct.price);
+            document.getElementById('modalDescription').textContent = currentProduct.description;
+
+            // Reset selections
+            selectedSize = 'M';
+            selectedQuantity = 1;
+            updateSizeButtons();
+            document.getElementById('quantity').textContent = selectedQuantity;
+
+            document.getElementById('productModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentProduct = null;
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            updateSizeButtons();
+        }
+
+        function updateSizeButtons() {
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (btn.dataset.size === selectedSize) {
+                    btn.classList.add('border-purple-600', 'bg-purple-50', 'text-purple-600');
+                    btn.classList.remove('border-gray-300');
+                } else {
+                    btn.classList.remove('border-purple-600', 'bg-purple-50', 'text-purple-600');
+                    btn.classList.add('border-gray-300');
+                }
+            });
+        }
+
+        function updateQuantity(delta) {
+            selectedQuantity += delta;
+            if (selectedQuantity < 1) selectedQuantity = 1;
+            if (selectedQuantity > 10) selectedQuantity = 10;
+            document.getElementById('quantity').textContent = selectedQuantity;
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const existingItem = cart.find(item => item.id === productId && item.size === selectedSize);
+            
+            if (existingItem) {
+                existingItem.quantity += selectedQuantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    size: selectedSize,
+                    quantity: selectedQuantity
+                });
+            }
+            
+            saveCart();
+            updateCartUI();
+            showToast('Mahsulot savatga qo\'shildi!');
+        }
+
+        function addToCartFromModal() {
+            if (!currentProduct) return;
+            addToCart(currentProduct.id);
+            closeProductModal();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartItemQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity < 1) {
+                removeFromCart(index);
+            } else {
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            // Update badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Update cart sidebar
+            const cartItems = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-shopping-bag text-6xl mb-4 opacity-30"></i>
+                        <p>Savatingiz bo'sh</p>
+                        <button onclick="toggleCart(); showPage('shop')" class="mt-4 text-purple-600 font-medium hover:underline">
+                            Xarid qilishni boshlang
+                        </button>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => {
+                    const product = products.find(p => p.id === item.id);
+                    return `
+                        <div class="flex gap-4 bg-gray-50 p-4 rounded-xl">
+                            <img src="${product.image}" class="w-20 h-20 object-cover rounded-lg" alt="">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-sm mb-1">${product.name}</h4>
+                                <p class="text-gray-500 text-sm mb-2">O'lcham: ${item.size}</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2 bg-white rounded-lg border">
+                                        <button onclick="updateCartItemQuantity(${index}, -1)" class="px-3 py-1 hover:bg-gray-100">-</button>
+                                        <span class="font-bold w-8 text-center">${item.quantity}</span>
+                                        <button onclick="updateCartItemQuantity(${index}, 1)" class="px-3 py-1 hover:bg-gray-100">+</button>
+                                    </div>
+                                    <span class="font-bold text-purple-600">${formatPrice(product.price * item.quantity)}</span>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Update total
+            const total = cart.reduce((sum, item) => {
+                const product = products.find(p => p.id === item.id);
+                return sum + (product.price * item.quantity);
+            }, 0);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Savatingiz bo\'sh!', 'error');
+                return;
+            }
+            showToast('Buyurtma qabul qilindi! Tez orada aloqaga chiqamiz.');
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Save/Wishlist
+        function toggleSaveProduct(productId) {
+            const index = saved.indexOf(productId);
+            if (index > -1) {
+                saved.splice(index, 1);
+                showToast('Saqlanganlardan o\'chirildi');
+            } else {
+                saved.push(productId);
+                showToast('Saqlanganlarga qo\'shildi!');
+            }
+            localStorage.setItem('saved', JSON.stringify(saved));
+            renderFeaturedProducts();
+            renderShopProducts();
+        }
+
+        function toggleSave() {
+            if (!currentProduct) return;
+            toggleSaveProduct(currentProduct.id);
+        }
+
+        // Outfit Generator
+        function selectStyle(style) {
+            outfitStyle = style;
+            document.querySelectorAll('.style-option').forEach(el => {
+                el.classList.remove('selected', 'ring-2', 'ring-purple-600');
+            });
+            document.querySelector(`[data-style="${style}"]`).classList.add('selected', 'ring-2', 'ring-purple-600');
+        }
+
+        function selectColor(color) {
+            outfitColor = color;
+            document.querySelectorAll('[data-color]').forEach(el => {
+                el.classList.remove('ring-purple-600');
+                el.classList.add('border-gray-300');
+            });
+            document.querySelector(`[data-color="${color}"]`).classList.remove('border-gray-300');
+            document.querySelector(`[data-color="${color}"]`).classList.add('ring-purple-600');
+        }
+
+        function generateOutfit() {
+            if (!outfitStyle || !outfitColor) {
+                showToast('Iltimos, uslub va rangni tanlang!', 'error');
+                return;
+            }
+
+            // Filter products based on style and color
+            let filtered = products;
+            
+            // Style-based filtering logic
+            const styleCategories = {
+                classic: ['kostyum', 'futbolka'],
+                casual: ['futbolka', 'shim'],
+                sport: ['futbolka', 'poyabzal'],
+                street: ['kurta', 'poyabzal', 'futbolka']
+            };
+
+            const categories = styleCategories[outfitStyle];
+            filtered = products.filter(p => categories.includes(p.category));
+
+            // Get one item from each category
+            const outfit = [];
+            categories.forEach(cat => {
+                const items = filtered.filter(p => p.category === cat);
+                if (items.length > 0) {
+                    outfit.push(items[Math.floor(Math.random() * items.length)]);
+                }
+            });
+
+            // Display generated outfit
+            const container = document.getElementById('outfitResult');
+            container.innerHTML = outfit.map(product => `
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-purple-100">
+                    <img src="${product.image}" class="w-full aspect-square object-cover" alt="">
+                    <div class="p-4">
+                        <h4 class="font-bold mb-1">${product.name}</h4>
+                        <p class="text-purple-600 font-bold">${formatPrice(product.price)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('generatedOutfit').classList.remove('hidden');
+            document.getElementById('generatedOutfit').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addOutfitToCart() {
+            const outfitItems = document.querySelectorAll('#outfitResult > div');
+            if (outfitItems.length === 0) return;
+            
+            // Add all visible items to cart
+            showToast('Kombinatsiya savatga qo\'shildi!');
+        }
+
+        // AI Recommendations
+        function generateAIRecommendations() {
+            // Simulate AI based on random selection for demo
+            const shuffled = [...products].sort(() => 0.5 - Math.random());
+            const recommendations = shuffled.slice(0, 3);
+            
+            showToast('Sizga mos tavsiyalar yuklandi!');
+            showPage('shop');
+            renderShopProducts(recommendations);
+        }
+
+        // Filters
+        function filterByCategory(category) {
+            showPage('shop');
+            document.getElementById('categoryFilter').value = category;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = [...products];
+            
+            // Category filter
+            const category = document.getElementById('categoryFilter').value;
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            // Price filter
+            const priceRange = document.getElementById('priceFilter').value;
+            if (priceRange !== 'all') {
+                const [min, max] = priceRange.split('-').map(v => v.replace('+', ''));
+                filtered = filtered.filter(p => {
+                    if (max) return p.price >= parseInt(min) && p.price <= parseInt(max);
+                    return p.price >= parseInt(min);
+                });
+            }
+            
+            // Sort
+            const sort = document.getElementById('sortFilter').value;
+            switch(sort) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                    break;
+                case 'popular':
+                    filtered.sort((a, b) => b.reviews - a.reviews);
+                    break;
+            }
+            
+            renderShopProducts(filtered);
+        }
+
+        // Profile Tabs
+        function showProfileTab(tab) {
+            // Implementation for profile tabs
+            showToast('Tez orada qo\'shiladi!');
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeProductModal();
+        });
+    </script>
+</body>
+</html>

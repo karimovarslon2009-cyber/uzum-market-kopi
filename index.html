@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Style - Erkaklar Kiyim Do'koni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+
+    <div class="admin-access" onclick="showAdminLogin()">
+        <i class="fas fa-lock"></i>
+        <span>Do'konchi kirishi</span>
+    </div>
+
+    <header class="uzum-gradient text-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                    <i class="fas fa-tshirt text-purple-600 text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">Men's Style</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSaved()" class="relative p-3">
+                    <i class="fas fa-heart text-xl"></i>
+                    <span id="savedCount" class="absolute top-0 right-0 bg-red-500 text-[10px] w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button onclick="toggleCart()" class="relative p-3">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cartCount" class="absolute top-0 right-0 bg-yellow-400 text-purple-900 text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            </div>
+    </main>
+
+    <div class="overlay" onclick="closeAllPanels()"></div>
+    
+    <div id="cartSidebar" class="cart-sidebar p-6">
+        <h3 class="text-xl font-bold mb-4">Savat</h3>
+        <div id="cartList" class="space-y-4"></div>
+        <div class="mt-6 border-t pt-4">
+            <p class="font-bold text-lg">Jami: <span id="cartTotal">0</span> so'm</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
